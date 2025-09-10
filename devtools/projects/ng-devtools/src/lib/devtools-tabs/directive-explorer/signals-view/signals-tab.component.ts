@@ -155,6 +155,11 @@ export class SignalsTabComponent implements OnDestroy {
     });
   }
 
+  protected onDetailsClose(): void {
+    // Clear the selected node so the details card is hidden.
+    this.selected.set(null);
+  }
+
   setUpSignalsVisualizer() {
     this.signalsVisualizer = new SignalsGraphVisualizer(
       this.svgComponent().nativeElement,

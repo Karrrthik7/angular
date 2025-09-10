@@ -6,7 +6,7 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {ChangeDetectionStrategy, Component, input, output} from '@angular/core';
+import {ChangeDetectionStrategy, Component, HostListener, input, output} from '@angular/core';
 import {DataSource} from '@angular/cdk/collections';
 import {FlatTreeControl} from '@angular/cdk/tree';
 import {MatIcon} from '@angular/material/icon';
@@ -39,6 +39,14 @@ export class SignalsDetailsComponent {
   protected readonly treeControl = input.required<FlatTreeControl<FlatNode>>();
 
   protected readonly gotoSource = output<DebugSignalGraphNode>();
+  protected readonly close = output<void>();
 
   protected readonly TYPE_CLASS_MAP = TYPE_CLASS_MAP;
+
+  @HostListener('window:keydown', ['$event'])
+  onKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape' || event.key === 'Esc') {
+      this.close.emit();
+    }
+  }
 }
